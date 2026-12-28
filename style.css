@@ -47,6 +47,7 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
   font-stretch: 125%; font-variation-settings: "wdth" 125; letter-spacing: 0.01em;
 }
 .top nav { display: flex; gap: 1.5rem; align-items: center; }
+.top a { white-space: nowrap; }
 .top nav a { color: var(--chalk); text-decoration: none; font-weight: 500; opacity: 0.85; }
 .top nav a:hover { opacity: 1; }
 .top nav .nav-cta { padding: 0.45rem 1rem; border: 1.5px solid var(--floor); border-radius: 999px; background: var(--floor); color: var(--ink); font-weight: 700; opacity: 1; }
@@ -364,16 +365,13 @@ button.thumb:hover::before { background: #F0B979; }
   .join { grid-template-columns: 1fr; justify-items: start; gap: 2.5rem; }
 }
 
-@media (max-width: 1000px) {
-  .top nav a:not(.nav-cta):not(.nav-pill) { display: none; }
-}
-
-@media (max-width: 480px) {
+/* The header drops the social links first; they are also under Follow along and in the footer. */
+@media (max-width: 1340px) {
   .top .nav-li { display: none; }
 }
 
-@media (max-width: 520px) {
-  .top .nav-x { display: none; }
+@media (max-width: 1000px) {
+  .top nav a:not(.nav-cta):not(.nav-pill) { display: none; }
 }
 
 @media (max-width: 720px) {
@@ -449,4 +447,8 @@ button.thumb:hover::before { background: #F0B979; }
   .videos .clip { flex: 0 0 82vw; scroll-snap-align: start; }
   .clip.short { width: 170px; }
   .hero-actions .btn { width: 100%; }
+}
+
+@media (max-width: 345px) {
+  .top nav .nav-cta, .top nav .nav-pill { padding: 0.35rem 0.6rem; font-size: 0.85rem; }
 }
