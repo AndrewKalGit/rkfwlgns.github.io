@@ -5,12 +5,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alexander Kal | Cybersecurity</title>
-  <meta name="description" content="Cybersecurity for growing companies, defense contractors, and large enterprises: SOC, incident response, zero trust, compliance, and agentic AI. Vlogs, write-ups, and threat research from Alexander Kal." />
+  <meta name="description" content="Cybersecurity consulting for personal users, small businesses, nonprofits, defense contractors, and large enterprises: SOC, incident response, zero trust, compliance, and agentic AI. Vlogs, write-ups, and threat research from Alexander Kal." />
   <meta name="theme-color" content="#0E1726" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+KR:wght@700&text=%EA%B0%88%EC%A7%80%ED%9B%88&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612200130">
+  <link rel="stylesheet" href="style.css?v=202612282030">
 </head>
 <body>
 
@@ -19,14 +19,15 @@
   <header class="top">
     <a class="wordmark" href="#">Alexander Kal</a>
     <nav aria-label="Sections">
-      <a href="#work">Latest</a>
       <a href="#services">Services</a>
-      <a href="#path">Path</a>
-      <a href="#certifications">Certifications</a>
+      <a href="#work">Videos</a>
+      <a href="#projects">Projects</a>
+      <a href="#architecture">Case study</a>
+      <a href="#path">Experience</a>
       <a class="nav-pill" href="start.html?type=brand">Brand<span class="long"> inquiries</span></a>
       <a class="nav-pill nav-li" href="https://www.linkedin.com/in/alex-kal-766004454" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="nav-pill nav-li nav-x" href="https://x.com/alex_jihoon" target="_blank" rel="noopener" aria-label="X">X</a>
-      <a class="nav-cta" href="#join">Get updates</a>
+      <a class="nav-pill nav-li" href="https://x.com/alex_jihoon" target="_blank" rel="noopener">Follow on X</a>
+      <a class="nav-cta" href="start.html?type=project">Work with me</a>
     </nav>
   </header>
 
@@ -36,15 +37,12 @@
     <img class="hero-photo" src="images/hero-point.webp" alt="Alexander smiling and pointing during a breaking battle, with the crowd watching" width="2200" height="1467" fetchpriority="high">
     <div class="hero-copy">
       <h1 id="hero-title">Battle-tested cybersecurity, made simple.</h1>
-      <p class="lead">I help growing companies, defense contractors, and large enterprises strengthen their cybersecurity posture through common-sense architecture, whether an audit is on the calendar or not. I also partner with founders and companies building what makes the public safer.</p>
-      <!-- Kit sign-up form (form 10272341). -->
-      <form class="signup" action="https://app.kit.com/forms/10272341/subscriptions" method="post">
-        <label class="sr" for="email-top">Your email</label>
-        <input id="email-top" type="email" name="email_address" placeholder="you@company.com" autocomplete="email" required>
-        <button type="submit">Start the conversation</button>
-      </form>
-      <p class="fine" data-note>Next, a few quick questions about your project. Then occasional updates. Unsubscribe anytime.</p>
-      <p class="done" data-done hidden role="status">You’re in. <a href="start.html" data-start>Let’s chat soon</a>. Tell me about your project, and check your inbox to confirm your subscription.</p>
+      <p class="lead">I help personal users, small businesses, nonprofits, defense contractors, and large enterprises strengthen their cybersecurity through common-sense architecture. I also partner with founders and companies building what makes the public safer.</p>
+      <div class="hero-actions">
+        <a class="btn" href="start.html?type=project">Work with me</a>
+        <a class="btn ghost" href="#services">See my services</a>
+      </div>
+      <p class="fine"><a href="start.html?type=consult">Security consultations</a> start at $200/hour, with flexible pricing for small businesses and nonprofits.</p>
 
       <ul class="certs" aria-label="Certifications">
         <li>CISSP</li><li>CrowdStrike Falcon Administrator</li><li>Jamf Pro 300</li><li>Okta Certified Administrator</li><li>AWS Solutions Architect Associate</li>
@@ -52,40 +50,77 @@
     </div>
   </section>
 
+  <section id="services" class="section" aria-labelledby="services-title">
+    <h2 id="services-title">What I can do for you</h2>
+    <dl class="services">
+      <div>
+        <dt>Security services</dt>
+        <dd>For small businesses, nonprofits, and personal users. Security doesn’t need to be complicated. It just needs to be intentional.</dd>
+      </div>
+      <div>
+        <dt>Security operations and incident response</dt>
+        <dd>A SOC that catches what matters and responds fast: SIEM detection and response, threat detection, insider risk, DLP, vulnerability management, penetration testing, and disaster recovery. <span class="tools">CrowdStrike · Rapid7 · Horizon3 · Datadog</span></dd>
+      </div>
+      <div>
+        <dt>Agentic AI for security operations</dt>
+        <dd>AI workflows that investigate, enrich, and route alerts around the clock on your existing tools and cloud, with your team writing the rules. <span class="tools">AWS Bedrock · Lambda · Step Functions · S3</span></dd>
+      </div>
+      <div>
+        <dt>Compliance and audit readiness</dt>
+        <dd>CMMC Level 1 and 2, SOC 2 Type 2, or a customer security review, without a two-year project. Gap assessment, policies, controls, and audit prep. <span class="tools">CMMC · NIST 800-171 and 800-53 · SOC 2 · Vanta · Purview</span></dd>
+      </div>
+      <div>
+        <dt>Zero trust and identity</dt>
+        <dd>Single sign-on, MFA, conditional access, device trust, and secure browser and network controls for staff and contractors. <span class="tools">Okta · Entra ID · FastPass · Zscaler · Island</span></dd>
+      </div>
+      <div>
+        <dt>Endpoint and device management</dt>
+        <dd>Mac and Windows fleets that stay patched, compliant, and provable to an auditor. <span class="tools">Jamf Pro · Intune · Kandji · CrowdStrike · Automox · Addigy</span></dd>
+      </div>
+      <div>
+        <dt>Security leadership</dt>
+        <dd>For any growing company that wants to know where it stands and what to fix first: security architecture, roadmaps, budgets, vendor selection, and post-acquisition integration.</dd>
+      </div>
+    </dl>
+  </section>
+
   <section id="work" class="band" aria-labelledby="work-title">
     <div class="band-head">
       <h2 id="work-title">Latest from me</h2>
-      <p>Vlogs, write-ups, projects, and threat research. Newest first.</p>
-      <div class="arrows" data-for="work-track">
-        <button type="button" class="arrow" data-dir="-1" aria-label="Scroll back">‹</button>
-        <button type="button" class="arrow" data-dir="1" aria-label="Scroll forward">›</button>
+      <p>My newest videos from Kal Technology.</p>
+    </div>
+
+    <div class="latest">
+      <!-- Videos come from videos.json, which a GitHub workflow refreshes from the channel.
+           Until it has any, the playlist player below is shown instead. -->
+      <div class="latest-block">
+        <div class="latest-head">
+          <h3>Videos</h3>
+          <a href="https://www.youtube.com/@kaltechnology" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+        <ul class="videos" id="videos" hidden></ul>
+        <div class="frame video-fallback" id="video-fallback">
+          <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUC27iWWcvV3YH_7aDHksTEw" title="Latest Kal Technology videos" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
       </div>
     </div>
-    <ul class="track" id="work-track" tabindex="0" aria-label="Latest content">
-      <!-- The vlog card stays first. To add posts, edit content.json. -->
-      <li class="item video">
-        <div class="frame">
-          <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUC27iWWcvV3YH_7aDHksTEw" title="Latest Kal Technology vlogs" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <p class="kind">Vlog</p>
-        <h3>Latest from the channel</h3>
-        <p>Free advice, my thought process, and projects from all corners of cybersecurity.</p>
-        <a class="more" href="https://www.youtube.com/@kaltechnology" target="_blank" rel="noopener">Watch on YouTube</a>
-      </li>
 
-      <!-- Everything else here comes from content.json and your newest GitHub repos. -->
-      <li class="item browse" id="browse-card">
-        <p class="kind">GitHub</p>
-        <h3>All my projects</h3>
-        <p>Security tooling, automation, and agentic AI builds, shared in the open.</p>
-        <a class="more" href="https://github.com/rkfwlgns" target="_blank" rel="noopener">Browse my repositories</a>
-      </li>
-    </ul>
+    <div id="shorts-block" hidden>
+      <div class="latest latest-head">
+        <h3 id="shorts-title">Shorts</h3>
+        <div class="arrows" data-for="shorts-track">
+          <button type="button" class="arrow" data-dir="-1" aria-label="Scroll shorts back">‹</button>
+          <button type="button" class="arrow" data-dir="1" aria-label="Scroll shorts forward">›</button>
+        </div>
+      </div>
+      <ul class="track shorts" id="shorts-track" tabindex="0" aria-labelledby="shorts-title"></ul>
+    </div>
+
   </section>
 
   <section id="partner" class="section" aria-labelledby="partner-title">
     <h2 id="partner-title">Partner with me</h2>
-    <p class="sub">I’m an AI security engineer and CISSP with 10+ years in cybersecurity. On Kal Technology, I break down AI and security news for everyday people, with no panic and no hype: what’s real, what isn’t, and what people can do to protect themselves. I have 11K+ subscribers and 1.2M monthly views and growing.</p>
+    <p class="sub">On Kal Technology, I break down AI and security news for everyday people, with no panic and no hype: what’s real, what isn’t, and what people can do to protect themselves. I have 20K+ subscribers and 2.6M monthly views and growing.</p>
     <ul class="offers">
       <li><h3>Sponsored videos</h3><p>An honest segment or full feature on the channel, made for a technical audience.</p></li>
       <li><h3>Product reviews and demos</h3><p>Hands-on testing in a real environment, with an honest verdict.</p></li>
@@ -94,7 +129,38 @@
     </ul>
     <div class="partner-foot">
       <p>Rates on request. I only partner with products I’d stand behind.</p>
-      <a class="partner-cta" href="start.html?type=brand">Start a brand inquiry</a>
+      <a class="btn" href="start.html?type=brand">Start a brand inquiry</a>
+    </div>
+  </section>
+
+  <section id="projects" class="band" aria-labelledby="projects-title">
+    <div class="band-head">
+      <h2 id="projects-title">Blogs, software projects, articles, and podcasts featuring me</h2>
+      <div class="arrows" data-for="work-track">
+        <button type="button" class="arrow" data-dir="-1" aria-label="Scroll back">‹</button>
+        <button type="button" class="arrow" data-dir="1" aria-label="Scroll forward">›</button>
+      </div>
+    </div>
+    <ul class="track" id="work-track" tabindex="0" aria-labelledby="projects-title">
+      <!-- Everything here comes from content.json and your newest GitHub repos. -->
+      <li class="item browse" id="browse-card">
+        <p class="kind">Software projects</p>
+        <h3>All my projects</h3>
+        <p>Security tooling, automation, and agentic AI builds, shared in the open.</p>
+        <a class="more" href="https://github.com/rkfwlgns" target="_blank" rel="noopener">Browse my repositories</a>
+      </li>
+    </ul>
+
+    <div class="latest follow-block">
+      <h3>Follow along</h3>
+      <ul class="follow">
+        <li><a href="https://x.com/alex_jihoon" target="_blank" rel="noopener">Follow on X</a></li>
+        <li id="follow-threads" hidden><a target="_blank" rel="noopener">Follow on Threads</a></li>
+        <li><a href="https://www.linkedin.com/in/alex-kal-766004454" target="_blank" rel="noopener">Connect on LinkedIn</a></li>
+        <li><a href="#join">Get updates by email</a></li>
+      </ul>
+      <!-- X and Threads posts listed under "posts" in content.json appear here. -->
+      <div class="posts" id="posts" hidden></div>
     </div>
   </section>
 
@@ -226,36 +292,6 @@
       <li><strong>The team is emailed</strong> when the case needs escalation.</li>
     </ol>
 
-  </section>
-
-  <section id="services" class="section" aria-labelledby="services-title">
-    <h2 id="services-title">What I can do for you</h2>
-    <dl class="services">
-      <div>
-        <dt>Security operations and incident response</dt>
-        <dd>A SOC that catches what matters and responds fast: SIEM detection and response, threat detection, insider risk, DLP, vulnerability management, penetration testing, and disaster recovery. <span class="tools">CrowdStrike · Rapid7 · Horizon3 · Datadog</span></dd>
-      </div>
-      <div>
-        <dt>Agentic AI for security operations</dt>
-        <dd>AI workflows that investigate, enrich, and route alerts around the clock on your existing tools and cloud, with your team writing the rules. <span class="tools">AWS Bedrock · Lambda · Step Functions · S3</span></dd>
-      </div>
-      <div>
-        <dt>Compliance and audit readiness</dt>
-        <dd>CMMC Level 1 and 2, SOC 2 Type 2, or a customer security review, without a two-year project. Gap assessment, policies, controls, and audit prep. <span class="tools">CMMC · NIST 800-171 and 800-53 · SOC 2 · Vanta · Purview</span></dd>
-      </div>
-      <div>
-        <dt>Zero trust and identity</dt>
-        <dd>Single sign-on, MFA, conditional access, device trust, and secure browser and network controls for staff and contractors. <span class="tools">Okta · Entra ID · FastPass · Zscaler · Island</span></dd>
-      </div>
-      <div>
-        <dt>Endpoint and device management</dt>
-        <dd>Mac and Windows fleets that stay patched, compliant, and provable to an auditor. <span class="tools">Jamf Pro · Intune · Kandji · CrowdStrike · Automox · Addigy</span></dd>
-      </div>
-      <div>
-        <dt>Security leadership</dt>
-        <dd>For any growing company that wants to know where it stands and what to fix first: security architecture, roadmaps, budgets, vendor selection, and post-acquisition integration.</dd>
-      </div>
-    </dl>
   </section>
 
   <section id="path" class="band" aria-labelledby="path-title">
@@ -446,7 +482,116 @@
           .catch(function () { form.submit(); });
       });
     });
-    // Latest strip: content.json items plus newest GitHub repos, newest first.
+    // Latest videos: thumbnails first, and the YouTube player only loads when someone presses play.
+    (function () {
+      if (!window.fetch) return;
+      function load(url) {
+        return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      }
+      function card(v) {
+        var li = document.createElement('li');
+        li.className = 'clip' + (v.short ? ' short' : '');
+        var play = document.createElement('button');
+        play.type = 'button'; play.className = 'thumb';
+        play.setAttribute('aria-label', 'Play video: ' + v.title);
+        var img = document.createElement('img');
+        img.alt = ''; img.loading = 'lazy';
+        img.onerror = function () { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; };
+        img.src = 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg';
+        play.appendChild(img);
+        play.addEventListener('click', function () {
+          var box = document.createElement('div');
+          box.className = 'thumb';
+          var player = document.createElement('iframe');
+          player.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&playsinline=1';
+          player.title = v.title;
+          player.allow = 'autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+          box.appendChild(player);
+          play.replaceWith(box);
+          player.focus();
+        });
+        var title = document.createElement('p');
+        title.className = 'clip-title'; title.textContent = v.title;
+        var when = document.createElement('time');
+        when.dateTime = v.date;
+        when.textContent = new Date(v.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        li.append(play, title, when);
+        return li;
+      }
+      // Read the list straight from the repo: the workflow's commits don't rebuild the site.
+      load('https://raw.githubusercontent.com/rkfwlgns/rkfwlgns.github.io/main/videos.json')
+        .catch(function () { return load('videos.json'); })
+        .then(function (d) {
+          var ok = (d.videos || []).filter(function (v) { return /^[\w-]{11}$/.test(v.id) && v.title && v.date; });
+          var long = ok.filter(function (v) { return !v.short; });
+          var shorts = ok.filter(function (v) { return v.short; });
+          var list = document.getElementById('videos');
+          var track = document.getElementById('shorts-track');
+          if (long.length) {
+            long.forEach(function (v) { list.appendChild(card(v)); });
+            list.hidden = false;
+            document.getElementById('video-fallback').remove();
+          }
+          if (shorts.length) {
+            document.getElementById('shorts-block').hidden = false;
+            shorts.forEach(function (v) { track.appendChild(card(v)); });
+          }
+        })
+        .catch(function () {});
+    })();
+    // Posts: official X and Threads embeds for the links in content.json. Their scripts load only
+    // when the posts are about to scroll into view. (X's full timeline embed is blank unless the
+    // visitor is signed in to X, so single posts are used instead.)
+    (function () {
+      var box = document.getElementById('posts');
+      if (!window.fetch) return;
+      var X = /^https:\/\/(?:x|twitter)\.com\/(\w+\/status\/\d+)/;
+      var THREADS = /^https:\/\/www\.threads\.(?:com|net)\/(@[\w.]+\/post\/[\w-]+)/;
+      function script(src) {
+        var s = document.createElement('script');
+        s.src = src; s.async = true; document.body.appendChild(s);
+      }
+      function show(posts) {
+        posts.forEach(function (p) {
+          var q = document.createElement('blockquote');
+          q.className = p.onX ? 'twitter-tweet' : 'text-post-media';
+          if (p.onX) { q.dataset.theme = 'dark'; q.dataset.dnt = 'true'; }
+          else q.dataset.textPostPermalink = p.url;
+          var a = document.createElement('a');
+          a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = 'See this post on ' + (p.onX ? 'X' : 'Threads');
+          q.appendChild(a);
+          var cell = document.createElement('div');
+          cell.appendChild(q); box.appendChild(cell);
+        });
+        if (posts.some(function (p) { return p.onX; })) script('https://platform.twitter.com/widgets.js');
+        if (posts.some(function (p) { return !p.onX; })) script('https://www.threads.com/embed.js');
+      }
+      fetch('content.json', { cache: 'no-cache' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (/^[\w.]+$/.test(d.threads_handle || '')) {
+            var li = document.getElementById('follow-threads');
+            li.querySelector('a').href = 'https://www.threads.com/@' + d.threads_handle;
+            li.hidden = false;
+          }
+          var posts = (d.posts || []).map(function (u) {
+            var m = X.exec(u);
+            if (m) return { onX: true, url: 'https://twitter.com/' + m[1] };
+            m = THREADS.exec(u);
+            return m && { onX: false, url: 'https://www.threads.com/' + m[1] };
+          }).filter(Boolean).slice(0, 6);
+          if (!posts.length) return;
+          box.hidden = false;
+          if (!('IntersectionObserver' in window)) return show(posts);
+          var io = new IntersectionObserver(function (entries) {
+            if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); show(posts); }
+          }, { rootMargin: '600px' });
+          io.observe(box);
+        })
+        .catch(function () {});
+    })();
+    // Projects strip: content.json items plus newest GitHub repos, newest first.
     (function () {
       var track = document.getElementById('work-track');
       var browse = document.getElementById('browse-card');
@@ -500,7 +645,7 @@
             .slice(0, 3)
             .map(function (r) {
               return {
-                kind: 'GitHub project' + (r.language ? ', ' + r.language : ''),
+                kind: 'Software project' + (r.language ? ', ' + r.language : ''),
                 title: r.name,
                 text: r.description || 'A project I’m building in the open.',
                 link: r.html_url,
@@ -517,6 +662,8 @@
         var all = res[0].concat(fresh);
         all.sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
         all.forEach(function (it) { track.insertBefore(card(it), browse); });
+        // Scroll snapping holds on to the last card while these load in, so go back to the newest.
+        track.scrollTo({ left: 0, behavior: 'instant' });
       });
     })();
   </script>

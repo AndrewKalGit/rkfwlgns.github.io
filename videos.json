@@ -1,0 +1,40 @@
+{
+  "videos": [
+    {
+      "id": "q3jb2vcgsdY",
+      "title": "ai cyber attacks could shut off your power, here's how i'm preparing",
+      "date": "2026-12-21",
+      "short": false
+    },
+    {
+      "id": "v39iCPc_R6A",
+      "title": "your data has been leaked, here's how to protect yourself",
+      "date": "2026-12-18",
+      "short": false
+    },
+    {
+      "id": "XuJfRprw1ak",
+      "title": "ai cyber war has begun, it's going to get worse before it gets better",
+      "date": "2026-12-11",
+      "short": false
+    },
+    {
+      "id": "rl1j-8eY7SM",
+      "title": "ai could crack the encryption behind a secure internet—but don't panic just yet",
+      "date": "2026-12-07",
+      "short": false
+    },
+    {
+      "id": "GY6RRR4D7WQ",
+      "title": "ai hackers are coming for us all, how to protect yourself",
+      "date": "2026-11-30",
+      "short": false
+    },
+    {
+      "id": "Gp49Z8MlDF8",
+      "title": "how i got into cybersecurity without a degree in cs",
+      "date": "2026-11-20",
+      "short": false
+    }
+  ]
+}

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612200130">
+  <link rel="stylesheet" href="style.css?v=202612282030">
   <style>
     .intake-top { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem var(--pad); }
     .intake-top a.back { color: var(--chalk); opacity: 0.85; text-decoration: none; }
@@ -76,11 +76,11 @@
           <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
         </div>
         <div class="field">
-          <label for="email">Work email</label>
+          <label for="email">Email</label>
           <input id="email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@company.com" required>
         </div>
         <div class="field">
-          <label for="link">Website, LinkedIn, or GitHub</label>
+          <label for="link">Website, LinkedIn, or GitHub <span class="hint" data-link-hint hidden>Optional for consultations</span></label>
           <input id="link" name="link" type="text" maxlength="300" placeholder="company.com" required>
         </div>
 
@@ -88,6 +88,7 @@
           <legend>What are you looking for?</legend>
           <div class="choices stack">
             <label><input type="radio" name="looking" value="project" required><span>Help with a security project or engagement</span></label>
+            <label><input type="radio" name="looking" value="consult"><span>A security consultation for my small business, nonprofit, or myself</span></label>
             <label><input type="radio" name="looking" value="brand"><span>A brand partnership, sponsorship, or media request</span></label>
             <label><input type="radio" name="looking" value="advice"><span>Career advice, mentoring, or a quick question</span></label>
             <label><input type="radio" name="looking" value="other"><span>Something else</span></label>
@@ -159,6 +160,31 @@
           </fieldset>
         </div>
 
+        <!-- Consultations for small businesses and personal users -->
+        <div class="branch" data-branch="consult" hidden>
+          <p class="note">Consultations start at $200/hour, with flexible pricing for small business owners and nonprofits. Tell me what’s going on, and if I can help, I’ll reply within 2 business days to set up a time.</p>
+          <fieldset class="field">
+            <legend>Who is this for?</legend>
+            <div class="choices">
+              <label><input type="radio" name="consult_for" value="Small business"><span>My small business</span></label>
+              <label><input type="radio" name="consult_for" value="Nonprofit"><span>My nonprofit</span></label>
+            <label><input type="radio" name="consult_for" value="Personal"><span>Me or my family</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="consult_why">What do you want help with? <span class="hint">Please don’t include passwords or account numbers.</span></label>
+            <textarea id="consult_why" name="consult_why" maxlength="3000"></textarea>
+          </div>
+          <fieldset class="field">
+            <legend>Timeline</legend>
+            <div class="choices">
+              <label><input type="radio" name="consult_timeline" value="Within 30 days"><span>Within 30 days</span></label>
+              <label><input type="radio" name="consult_timeline" value="1–3 months"><span>1–3 months</span></label>
+              <label><input type="radio" name="consult_timeline" value="Just exploring"><span>Just exploring</span></label>
+            </div>
+          </fieldset>
+        </div>
+
         <!-- Brand inquiries -->
         <div class="branch" data-branch="brand" hidden>
           <div class="field">
@@ -202,7 +228,7 @@
 
         <!-- Advice -->
         <div class="branch" data-branch="advice" hidden>
-          <p class="note">I share most of what I know for free on <a href="https://www.youtube.com/@kaltechnology" target="_blank" rel="noopener">my YouTube channel</a>, and I don’t take one-off advice calls. If you still want to send a note, I read every one.</p>
+          <p class="note">I share most of what I know for free on <a href="https://www.youtube.com/@kaltechnology" target="_blank" rel="noopener">my YouTube channel</a>, and I don’t take one-off career calls. For help with your own security, pick a security consultation above. If you still want to send a note, I read every one.</p>
           <div class="field">
             <label for="question">Your question <span class="hint">Optional</span></label>
             <textarea id="question" name="question" maxlength="3000"></textarea>
@@ -258,6 +284,10 @@
       form.querySelectorAll('[data-branch]').forEach(function (b) {
         b.hidden = !pick || b.dataset.branch !== pick.value;
       });
+      var consult = !!pick && pick.value === 'consult';
+      f['link'].required = !consult;
+      form.querySelector('[data-link-hint]').hidden = !consult;
+      f['consult_why'].required = consult;
       f['why'].required = !!pick && pick.value === 'project';
       f['pitch'].required = !!pick && pick.value === 'brand';
     }
@@ -273,10 +303,11 @@
       e.preventDefault();
       errorEl.hidden = true;
       if (!f['name'].value.trim()) return fail('Add your name.', f['name']);
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f['email'].value.trim())) return fail('Add a valid work email.', f['email']);
-      if (!f['link'].value.trim()) return fail('Add a website, LinkedIn, or GitHub link.', f['link']);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f['email'].value.trim())) return fail('Add a valid email.', f['email']);
       var looking = form.querySelector('input[name=looking]:checked');
       if (!looking) return fail('Pick what you’re looking for.', form.querySelector('input[name=looking]'));
+      if (looking.value !== 'consult' && !f['link'].value.trim()) return fail('Add a website, LinkedIn, or GitHub link.', f['link']);
+      if (looking.value === 'consult' && f['consult_why'].value.trim().length < 20) return fail('Tell me a little more about what you want help with.', f['consult_why']);
       if (looking.value === 'project' && f['why'].value.trim().length < 40) return fail('Tell me a little more about what’s driving this.', f['why']);
       if (looking.value === 'brand' && !f['brand'].value.trim()) return fail('Add the brand or company name.', f['brand']);
       if (looking.value === 'brand' && f['pitch'].value.trim().length < 40) return fail('Tell me a little more about the product and the idea.', f['pitch']);
@@ -286,6 +317,15 @@
         if (k === 'needs' || k === 'partnership') (data[k] = data[k] || []).push(v);
         else data[k] = typeof v === 'string' ? v.trim() : v;
       });
+
+      // The intake Worker knows consultations as projects, so send them in that shape.
+      if (data.looking === 'consult') {
+        data = {
+          name: data.name, email: data.email, link: data.link || 'Not given', company_site: data.company_site,
+          looking: 'project', role: data.consult_for || '', needs: ['Consultation, from $200/hour'],
+          why: data.consult_why, timeline: data.consult_timeline || ''
+        };
+      }
 
       var btn = form.querySelector('.send');
       btn.disabled = true; btn.textContent = 'Sending…';
