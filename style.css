@@ -165,10 +165,12 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 /* Latest: videos, shorts, posts, then projects */
 .latest { max-width: 1100px; margin: 0 auto; padding: 0 var(--pad); }
 .latest-block { margin-bottom: 3.5rem; }
+#work { padding-bottom: 1.5rem; }
+#projects h2 { max-width: 20em; text-wrap: balance; margin-bottom: 0; }
+.follow-block { margin-top: 2rem; }
 .latest-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
 .latest-block > .latest-head { align-items: baseline; }
 .latest.latest-head { margin: 0 auto 0.75rem; }
-.latest-head h3 { line-height: 1.25; text-wrap: balance; }
 .latest-head .arrows { flex: none; }
 .latest h3 { font-size: 1.35rem; }
 .track.shorts { margin-bottom: 2.5rem; }
