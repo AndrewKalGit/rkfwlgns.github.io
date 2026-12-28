@@ -135,16 +135,16 @@
     </div>
 
     <div class="latest latest-head">
-      <h3 id="projects-title">Projects and write-ups</h3>
+      <h3 id="projects-title">Blogs, software projects, articles, and podcasts featuring me</h3>
       <div class="arrows" data-for="work-track">
-        <button type="button" class="arrow" data-dir="-1" aria-label="Scroll projects back">‹</button>
-        <button type="button" class="arrow" data-dir="1" aria-label="Scroll projects forward">›</button>
+        <button type="button" class="arrow" data-dir="-1" aria-label="Scroll back">‹</button>
+        <button type="button" class="arrow" data-dir="1" aria-label="Scroll forward">›</button>
       </div>
     </div>
     <ul class="track" id="work-track" tabindex="0" aria-labelledby="projects-title">
       <!-- Everything here comes from content.json and your newest GitHub repos. -->
       <li class="item browse" id="browse-card">
-        <p class="kind">GitHub</p>
+        <p class="kind">Software projects</p>
         <h3>All my projects</h3>
         <p>Security tooling, automation, and agentic AI builds, shared in the open.</p>
         <a class="more" href="https://github.com/rkfwlgns" target="_blank" rel="noopener">Browse my repositories</a>
@@ -648,7 +648,7 @@
             .slice(0, 3)
             .map(function (r) {
               return {
-                kind: 'GitHub project' + (r.language ? ', ' + r.language : ''),
+                kind: 'Software project' + (r.language ? ', ' + r.language : ''),
                 title: r.name,
                 text: r.description || 'A project I’m building in the open.',
                 link: r.html_url,

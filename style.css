@@ -168,6 +168,8 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 .latest-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
 .latest-block > .latest-head { align-items: baseline; }
 .latest.latest-head { margin: 0 auto 0.75rem; }
+.latest-head h3 { line-height: 1.25; text-wrap: balance; }
+.latest-head .arrows { flex: none; }
 .latest h3 { font-size: 1.35rem; }
 .track.shorts { margin-bottom: 2.5rem; }
 .videos { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
