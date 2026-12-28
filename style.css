@@ -190,13 +190,6 @@ button.thumb:hover::before { background: #F0B979; }
 .posts { display: flex; gap: 1rem; align-items: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; margin-top: 1.25rem; padding-bottom: 1rem; scrollbar-width: thin; scrollbar-color: rgba(241, 237, 230, 0.25) transparent; }
 .posts > div { flex: 0 0 min(84vw, 340px); scroll-snap-align: start; }
 
-/* The entry offer: price and next step side by side */
-.consult { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: center; margin-top: 2.5rem; padding: 2rem; border-radius: 20px; background: var(--navy); }
-.consult h3 { font-size: 1.45rem; margin-bottom: 0.6rem; max-width: 22em; }
-.consult > div > p { color: #CDD3DD; max-width: 34em; }
-.consult > div > .flex-price { margin-top: 0.75rem; }
-.consult-price strong { display: block; color: var(--floor); font-size: 2.2rem; font-weight: 800; line-height: 1.1; font-stretch: 125%; font-variation-settings: "wdth" 125; margin-bottom: 1rem; }
-
 /* Services: a ruled list, not a card grid */
 .services { border-top: 1px solid var(--line); margin-top: 1.5rem; }
 .services > div {
@@ -365,7 +358,6 @@ button.thumb:hover::before { background: #F0B979; }
   .cert-group, .cert-group:nth-child(even) { padding: 1.25rem 0; border-left: 0; }
   .arch-stats { grid-template-columns: 1fr; gap: 1.25rem; }
   .services > div { grid-template-columns: 1fr; }
-  .consult { grid-template-columns: 1fr; padding: 1.5rem; }
   .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .join { grid-template-columns: 1fr; justify-items: start; gap: 2.5rem; }
 }
