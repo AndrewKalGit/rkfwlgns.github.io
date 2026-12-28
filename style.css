@@ -182,19 +182,16 @@ button.thumb:hover::before { background: #F0B979; }
 .clip-title { font-weight: 600; line-height: 1.35; margin-top: 0.75rem; overflow-wrap: anywhere; }
 .clip time { color: var(--mist); font-size: 0.88rem; }
 .video-fallback { max-width: 720px; }
-.posts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem 3rem; align-items: start; }
-.posts-side > p { color: var(--mist); max-width: 28em; margin: 0.5rem 0 1.25rem; }
-.follow { list-style: none; border-top: 1px solid var(--line); }
-.follow li { border-bottom: 1px solid var(--line); }
-.follow a { display: block; padding: 0.8rem 0; font-weight: 600; }
-#threads-feed { display: grid; gap: 1rem; margin-top: 1.5rem; }
-.x-feed { min-height: 7rem; padding: 1.25rem; border-radius: 20px; background: var(--navy); }
-.x-feed > a { font-weight: 600; }
+.follow { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.follow a { display: block; padding: 0.55rem 1.1rem; border: 1.5px solid rgba(241, 237, 230, 0.3); border-radius: 999px; color: var(--chalk); font-weight: 600; text-decoration: none; }
+.follow a:hover { border-color: var(--floor); color: var(--floor); }
+.posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1.5rem; align-items: start; min-height: 1px; margin-top: 1.25rem; }
 
 /* The entry offer: price and next step side by side */
 .consult { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: center; margin-top: 1.5rem; padding: 2rem; border-radius: 20px; background: var(--navy); }
 .consult h3 { font-size: 1.45rem; margin-bottom: 0.6rem; max-width: 22em; }
 .consult > div > p { color: #CDD3DD; max-width: 34em; }
+.consult > div > .flex-price { margin-top: 0.75rem; color: var(--chalk); font-weight: 600; }
 .consult-price strong { display: block; color: var(--floor); font-size: 2.2rem; font-weight: 800; line-height: 1.1; font-stretch: 125%; font-variation-settings: "wdth" 125; margin-bottom: 1rem; }
 .services-for { margin-top: 3.5rem; font-size: 1.35rem; }
 
