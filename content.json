@@ -1,5 +1,6 @@
 {
-  "_how_to_use": "Add a new entry to the TOP of the items list, then commit. The site sorts everything (including your newest GitHub repos) by date, newest first. Fields: kind, title, text, link, link_label, date (YYYY-MM-DD). Optional: stats (list of value/label pairs), tags (list of short labels).",
+  "_how_to_use": "Add a new entry to the TOP of the items list, then commit. The site sorts everything (including your newest GitHub repos) by date, newest first. Fields: kind, title, text, link, link_label, date (YYYY-MM-DD). Optional: stats (list of value/label pairs), tags (list of short labels). For Threads, set threads.handle (without the @) to show the follow link, and paste up to 3 post links into threads.posts to show them on the site.",
+  "threads": { "handle": "", "posts": [] },
   "items": [
     {
       "kind": "Project in development",
