@@ -185,7 +185,8 @@ button.thumb:hover::before { background: #F0B979; }
 .follow { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
 .follow a { display: block; padding: 0.55rem 1.1rem; border: 1.5px solid rgba(241, 237, 230, 0.3); border-radius: 999px; color: var(--chalk); font-weight: 600; text-decoration: none; }
 .follow a:hover { border-color: var(--floor); color: var(--floor); }
-.posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1.5rem; align-items: start; min-height: 1px; margin-top: 1.25rem; }
+.posts { display: flex; gap: 1rem; align-items: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; margin-top: 1.25rem; padding-bottom: 1rem; scrollbar-width: thin; scrollbar-color: rgba(241, 237, 230, 0.25) transparent; }
+.posts > div { flex: 0 0 min(84vw, 340px); scroll-snap-align: start; }
 
 /* The entry offer: price and next step side by side */
 .consult { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: center; margin-top: 2.5rem; padding: 2rem; border-radius: 20px; background: var(--navy); }
@@ -193,14 +194,6 @@ button.thumb:hover::before { background: #F0B979; }
 .consult > div > p { color: #CDD3DD; max-width: 34em; }
 .consult > div > .flex-price { margin-top: 0.75rem; color: var(--chalk); font-weight: 600; }
 .consult-price strong { display: block; color: var(--floor); font-size: 2.2rem; font-weight: 800; line-height: 1.1; font-stretch: 125%; font-variation-settings: "wdth" 125; margin-bottom: 1rem; }
-
-/* How it starts: three steps in order */
-.steps-title { font-size: 1.35rem; margin: 3.5rem 0 1.25rem; }
-.steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin-bottom: 2rem; }
-.steps li { counter-increment: step; }
-.steps li::before { content: counter(step); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-bottom: 0.75rem; border-radius: 50%; border: 2px solid var(--floor); color: var(--floor); font-weight: 800; }
-.steps strong { display: block; }
-.steps span { color: var(--mist); }
 
 /* Services: a ruled list, not a card grid */
 .services { border-top: 1px solid var(--line); margin-top: 1.5rem; }
@@ -371,7 +364,6 @@ button.thumb:hover::before { background: #F0B979; }
   .arch-stats { grid-template-columns: 1fr; gap: 1.25rem; }
   .services > div { grid-template-columns: 1fr; }
   .consult { grid-template-columns: 1fr; padding: 1.5rem; }
-  .steps, .posts { grid-template-columns: minmax(0, 1fr); }
   .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .join { grid-template-columns: 1fr; justify-items: start; gap: 2.5rem; }
 }
