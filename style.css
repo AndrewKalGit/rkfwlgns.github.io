@@ -192,7 +192,7 @@ button.thumb:hover::before { background: #F0B979; }
 .consult { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: center; margin-top: 2.5rem; padding: 2rem; border-radius: 20px; background: var(--navy); }
 .consult h3 { font-size: 1.45rem; margin-bottom: 0.6rem; max-width: 22em; }
 .consult > div > p { color: #CDD3DD; max-width: 34em; }
-.consult > div > .flex-price { margin-top: 0.75rem; color: var(--chalk); font-weight: 600; }
+.consult > div > .flex-price { margin-top: 0.75rem; }
 .consult-price strong { display: block; color: var(--floor); font-size: 2.2rem; font-weight: 800; line-height: 1.1; font-stretch: 125%; font-variation-settings: "wdth" 125; margin-bottom: 1rem; }
 
 /* Services: a ruled list, not a card grid */
