@@ -188,12 +188,11 @@ button.thumb:hover::before { background: #F0B979; }
 .posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1.5rem; align-items: start; min-height: 1px; margin-top: 1.25rem; }
 
 /* The entry offer: price and next step side by side */
-.consult { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: center; margin-top: 1.5rem; padding: 2rem; border-radius: 20px; background: var(--navy); }
+.consult { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: center; margin-top: 2.5rem; padding: 2rem; border-radius: 20px; background: var(--navy); }
 .consult h3 { font-size: 1.45rem; margin-bottom: 0.6rem; max-width: 22em; }
 .consult > div > p { color: #CDD3DD; max-width: 34em; }
 .consult > div > .flex-price { margin-top: 0.75rem; color: var(--chalk); font-weight: 600; }
 .consult-price strong { display: block; color: var(--floor); font-size: 2.2rem; font-weight: 800; line-height: 1.1; font-stretch: 125%; font-variation-settings: "wdth" 125; margin-bottom: 1rem; }
-.services-for { margin-top: 3.5rem; font-size: 1.35rem; }
 
 /* How it starts: three steps in order */
 .steps-title { font-size: 1.35rem; margin: 3.5rem 0 1.25rem; }
