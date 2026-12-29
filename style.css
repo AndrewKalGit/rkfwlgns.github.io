@@ -371,12 +371,12 @@ button.thumb:hover::before { background: #F0B979; }
 }
 
 @media (max-width: 1000px) {
-  .top nav a:not(.nav-cta):not(.nav-pill) { display: none; }
+  .top nav a:not(.nav-cta):not(.nav-pill):not(.nav-keep) { display: none; }
 }
 
 @media (max-width: 720px) {
   .top .long { display: none; }
-  .top nav a:not(.nav-cta):not(.nav-pill) { display: none; }
+  .top nav a:not(.nav-cta):not(.nav-pill):not(.nav-keep) { display: none; }
   .top nav { gap: 0.5rem; }
   .top .nav-cta, .top .nav-pill { padding: 0.4rem 0.85rem; font-size: 0.95rem; white-space: nowrap; }
   .wordmark { white-space: nowrap; }
