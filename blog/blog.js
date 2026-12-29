@@ -61,8 +61,12 @@
     }
   }
 
+  function assetUrl(path) {
+    return '../' + String(path || '').replace(/^\//, '');
+  }
+
   function postHref(post) {
-    return post.slug + '/';
+    return post.slug + '/index.html';
   }
 
   function card(post) {
@@ -70,7 +74,7 @@
     var a = el('a', 'card-link');
     a.href = postHref(post);
     var img = el('img');
-    img.src = post.thumbnail;
+    img.src = assetUrl(post.thumbnail);
     img.alt = '';
     img.width = 1280;
     img.height = 720;
@@ -88,9 +92,10 @@
   }
 
   function spotlightCard(post) {
-    var wrap = el('article', 'spotlight');
+    var wrap = el('a', 'spotlight');
+    wrap.href = postHref(post);
     var img = el('img');
-    img.src = post.thumbnail;
+    img.src = assetUrl(post.thumbnail);
     img.alt = '';
     img.width = 1280;
     img.height = 720;
@@ -103,9 +108,6 @@
     copy.appendChild(h);
     copy.appendChild(el('p', null, post.dek));
     copy.appendChild(containsList(post));
-    var more = el('a', 'more', 'Open this post');
-    more.href = postHref(post);
-    copy.appendChild(more);
     wrap.appendChild(copy);
     return wrap;
   }
@@ -242,14 +244,23 @@
   tabSeries.addEventListener('click', function () { setMode('series'); });
   tabTopics.addEventListener('click', function () { setMode('topics'); });
 
-  fetch('posts.json', { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (data) {
-      catalog = data;
-      render();
-    })
-    .catch(function () {
-      status.hidden = false;
-      status.textContent = 'Posts could not be loaded.';
-    });
+  function start(data) {
+    catalog = data;
+    render();
+  }
+
+  if (window.BLOG_CATALOG) {
+    start(window.BLOG_CATALOG);
+  } else if (window.fetch) {
+    fetch('posts.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(start)
+      .catch(function () {
+        status.hidden = false;
+        status.textContent = 'Posts could not be loaded.';
+      });
+  } else {
+    status.hidden = false;
+    status.textContent = 'Posts could not be loaded.';
+  }
 })();

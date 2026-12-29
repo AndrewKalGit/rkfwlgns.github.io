@@ -13,7 +13,26 @@
   function formatDate(iso) {
     var d = new Date(iso + 'T12:00:00');
     if (isNaN(d.getTime())) return iso;
-    return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    var day = d.getDate();
+    var ord = (day % 10 === 1 && day !== 11) ? 'st' : (day % 10 === 2 && day !== 12) ? 'nd' : (day % 10 === 3 && day !== 13) ? 'rd' : 'th';
+    return d.toLocaleDateString('en-US', { month: 'long' }) + ' ' + day + ord + ', ' + d.getFullYear();
+  }
+
+  function appendLinkedText(node, text) {
+    var re = /(https?:\/\/[^\s]+)/g;
+    var last = 0;
+    var match;
+    while ((match = re.exec(text))) {
+      if (match.index > last) node.appendChild(document.createTextNode(text.slice(last, match.index)));
+      var a = document.createElement('a');
+      a.href = match[1].replace(/[.,)]+$/, '');
+      a.textContent = a.href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      node.appendChild(a);
+      last = match.index + match[1].length;
+    }
+    if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
   }
 
   function containsList(post) {
@@ -303,26 +322,37 @@
   };
 
   function render(post) {
-    document.title = post.title + ' | Resources | Alex Kal';
+    document.title = post.title + ' | Content library | Alex Kal';
     var meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', post.dek);
 
     root.replaceChildren();
     var back = el('p', 'back-row');
-    var backLink = el('a', null, 'Back to Resources');
-    backLink.href = '../';
+    var backLink = el('a', null, 'Back to Content library');
+    backLink.href = '../index.html';
     back.appendChild(backLink);
     root.appendChild(back);
 
     if (post.sponsored || post.affiliate) root.appendChild(el('span', 'badge-sponsored', 'Sponsored'));
-    root.appendChild(el('p', 'posted', formatDate(post.date)));
     root.appendChild(el('h1', null, post.title));
+    var author = el('div', 'post-author');
+    var photo = el('img', 'post-author-photo');
+    photo.src = '../../images/channels4_profile.jpg';
+    photo.alt = 'Alex Kal';
+    photo.width = 88;
+    photo.height = 88;
+    author.appendChild(photo);
+    var authorCopy = el('div');
+    authorCopy.appendChild(el('p', 'blog-byline', 'Alex Kal'));
+    authorCopy.appendChild(el('p', 'posted', formatDate(post.date)));
+    author.appendChild(authorCopy);
+    root.appendChild(author);
     root.appendChild(el('p', 'blog-lead', post.dek));
     root.appendChild(containsList(post));
 
     var hero = el('figure', 'post-hero');
     var img = el('img');
-    img.src = post.thumbnail;
+    img.src = '../../' + String(post.thumbnail || '').replace(/^\//, '');
     img.alt = '';
     img.width = 1280;
     img.height = 720;
@@ -332,7 +362,30 @@
     var body = el('div', 'post-body');
     (post.body || []).forEach(function (block) {
       if (block.h) body.appendChild(el('h2', null, block.h));
-      if (block.p) body.appendChild(el('p', null, block.p));
+      if (block.p) {
+        var p = el('p');
+        appendLinkedText(p, block.p);
+        body.appendChild(p);
+      }
+      if (block.ul && block.ul.length) {
+        var ul = el('ul', 'post-list');
+        block.ul.forEach(function (item) {
+          var li = el('li');
+          appendLinkedText(li, item);
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      }
+      if (block.dict && block.dict.length) {
+        var dl = el('dl', 'post-dict');
+        block.dict.forEach(function (entry) {
+          dl.appendChild(el('dt', null, entry.term));
+          var dd = el('dd');
+          appendLinkedText(dd, entry.def);
+          dl.appendChild(dd);
+        });
+        body.appendChild(dl);
+      }
     });
     root.appendChild(body);
 
@@ -382,17 +435,25 @@
     root.appendChild(disc);
   }
 
-  fetch('../posts.json', { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (data) {
-      var post = (data.posts || []).filter(function (p) { return p.slug === slug; })[0];
-      if (!post) {
-        root.replaceChildren(el('p', null, 'This post could not be found.'));
-        return;
-      }
-      render(post);
-    })
-    .catch(function () {
-      root.replaceChildren(el('p', null, 'This post could not be loaded.'));
-    });
+  function start(data) {
+    var post = (data.posts || []).filter(function (p) { return p.slug === slug; })[0];
+    if (!post) {
+      root.replaceChildren(el('p', null, 'This post could not be found.'));
+      return;
+    }
+    render(post);
+  }
+
+  if (window.BLOG_CATALOG) {
+    start(window.BLOG_CATALOG);
+  } else if (window.fetch) {
+    fetch('../posts.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(start)
+      .catch(function () {
+        root.replaceChildren(el('p', null, 'This post could not be loaded.'));
+      });
+  } else {
+    root.replaceChildren(el('p', null, 'This post could not be loaded.'));
+  }
 })();

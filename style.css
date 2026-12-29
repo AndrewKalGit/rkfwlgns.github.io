@@ -54,6 +54,7 @@ h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 .top nav .nav-cta:hover { background: #F0B979; }
 .top .nav-pill { padding: 0.45rem 1rem; border: 1.5px solid rgba(241, 237, 230, 0.4); border-radius: 999px; }
 .top .nav-pill:hover { border-color: var(--chalk); }
+.top .nav-pill[aria-current="page"] { border-color: var(--floor); color: var(--floor); opacity: 1; }
 
 /* Hero: the cypher photo carries the page */
 .hero { position: relative; min-height: min(100svh, 980px); display: flex; align-items: flex-end; overflow: hidden; }
@@ -375,10 +376,11 @@ button.thumb:hover::before { background: #F0B979; }
 }
 
 @media (max-width: 720px) {
+  .top { flex-wrap: wrap; row-gap: 0.55rem; }
   .top .long { display: none; }
   .top nav a:not(.nav-cta):not(.nav-pill):not(.nav-keep) { display: none; }
-  .top nav { gap: 0.5rem; }
-  .top .nav-cta, .top .nav-pill { padding: 0.4rem 0.85rem; font-size: 0.95rem; white-space: nowrap; }
+  .top nav { gap: 0.4rem; margin-left: auto; }
+  .top .nav-cta, .top .nav-pill { padding: 0.4rem 0.7rem; font-size: 0.9rem; white-space: nowrap; }
   .wordmark { white-space: nowrap; }
   .hero { display: block; min-height: 0; }
   .hero-photo { position: relative; width: 100%; height: 44svh; object-position: 50% 35%; }
