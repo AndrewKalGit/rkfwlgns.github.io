@@ -351,12 +351,40 @@
     root.appendChild(containsList(post));
 
     var hero = el('figure', 'post-hero');
-    var img = el('img');
-    img.src = '../../' + String(post.thumbnail || '').replace(/^\//, '');
-    img.alt = '';
-    img.width = 1280;
-    img.height = 720;
-    hero.appendChild(img);
+    var frame = el('div', 'frame');
+    var watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(post.videoId);
+    if (location.protocol === 'file:') {
+      var poster = document.createElement('a');
+      poster.className = 'post-hero-poster';
+      poster.href = watchUrl;
+      poster.target = '_blank';
+      poster.rel = 'noopener';
+      poster.setAttribute('aria-label', 'Watch ' + (post.videoTitle || 'this video') + ' on YouTube');
+      var posterImg = document.createElement('img');
+      var thumb = post.thumbnail || '';
+      posterImg.src = thumb.charAt(0) === '/' ? '../..' + thumb : thumb;
+      posterImg.alt = '';
+      poster.appendChild(posterImg);
+      poster.appendChild(el('span', 'post-hero-play', 'Play on YouTube'));
+      frame.appendChild(poster);
+    } else {
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(post.videoId);
+      iframe.title = post.videoTitle;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      frame.appendChild(iframe);
+    }
+    hero.appendChild(frame);
+    var caption = el('figcaption', 'posted');
+    caption.appendChild(document.createTextNode((post.videoTitle || 'Video') + (post.videoMinutes ? ' · ' + post.videoMinutes + ' min' : '') + ' · '));
+    var watch = el('a', null, 'Watch on YouTube');
+    watch.href = watchUrl;
+    watch.target = '_blank';
+    watch.rel = 'noopener';
+    caption.appendChild(watch);
+    hero.appendChild(caption);
     root.appendChild(hero);
 
     var body = el('div', 'post-body');
@@ -405,20 +433,6 @@
       res.appendChild(ul);
       root.appendChild(res);
     }
-
-    var video = el('section', 'post-video');
-    video.appendChild(el('h2', null, 'Video'));
-    video.appendChild(el('p', 'posted', post.videoTitle + ' · ' + post.videoMinutes + ' min'));
-    var frame = el('div', 'frame');
-    var iframe = document.createElement('iframe');
-    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(post.videoId);
-    iframe.title = post.videoTitle;
-    iframe.loading = 'lazy';
-    iframe.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture';
-    iframe.allowFullscreen = true;
-    frame.appendChild(iframe);
-    video.appendChild(frame);
-    root.appendChild(video);
 
     var box = moduleShell(post);
     var build = modules[post.module.id];
